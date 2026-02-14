@@ -137,6 +137,12 @@ endif()
 
 list(FILTER ship__ EXCLUDE REGEX "2s2h/Extractor/*")
 
+# Exclude Rando files that require the new libultraship API (ship:: / fast:: namespaces).
+# These can be re-enabled once the Waterdish libultraship fork is updated to include
+# the restructured headers (ship/window/gui/GuiWindow.h, fast/backends/gfx_rendering_api.h, etc.)
+list(FILTER ship__ EXCLUDE REGEX "2s2h/Rando/Menu\\.cpp")
+list(FILTER ship__ EXCLUDE REGEX "2s2h/Rando/CheckTracker/CheckTracker\\.cpp")
+
 if(NOT CMAKE_SYSTEM_NAME MATCHES "NintendoSwitch|CafeOS")
     file(GLOB_RECURSE ship__Extractor RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
         "2s2h/Extractor/*.c"

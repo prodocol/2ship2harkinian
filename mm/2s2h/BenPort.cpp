@@ -56,6 +56,10 @@ CrowdControl* CrowdControl::Instance;
 #include "2s2h/DeveloperTools/DeveloperTools.h"
 #include "2s2h/SaveManager/SaveManager.h"
 #include "2s2h/ShipUtils.h"
+#include "2s2h/Rando/Rando.h"
+#include "2s2h/Rando/StaticData/StaticData.h"
+#include "2s2h/CustomItem/CustomItem.h"
+#include "2s2h/CustomMessage/CustomMessage.h"
 
 // Resource Types/Factories
 #include "resource/type/Blob.h"
@@ -657,6 +661,11 @@ extern "C" void InitOTR() {
     LoadGuiTextures();
     BenGui::SetupGuiElements();
     InitEnhancements();
+    Rando::Init();
+    GameInteractor::Instance->RegisterOwnHooks();
+    CustomItem::RegisterHooks();
+    CustomMessage::RegisterHooks();
+    Rando::StaticData::PopulateCheckNames();
     InitDeveloperTools();
     GfxPatcher_ApplyNecessaryAuthenticPatches();
     DebugConsole_Init();
